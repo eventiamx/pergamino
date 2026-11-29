@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestra Boda · Sofía & Alejandro</title>
+<meta name="theme-color" content="#3D2B1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+
+<!-- ====== PORTADA: PERGAMINO ENROLLADO CON LISTÓN ====== -->
+<div class="cover" id="cover">
+  <div class="desk-bg">
+    <div class="scroll-bundle" id="scrollBundle">
+      <!-- Remates de madera superior e inferior -->
+      <div class="rod rod-top"><span class="knob left"></span><span class="knob right"></span></div>
+      
+      <!-- Cuerpo del pergamino enrollado -->
+      <div class="parchment-roll">
+        <div class="roll-shadow-top"></div>
+        <div class="roll-texture">
+          <p class="roll-kicker">INVITACIÓN DE BODA</p>
+          <h2 class="roll-names">Sofía <span>&amp;</span> Alejandro</h2>
+          <p class="roll-sub">Toca el sello del listón para abrir</p>
+        </div>
+        <div class="roll-shadow-bottom"></div>
+
+        <!-- Listón de seda horizontal -->
+        <div class="ribbon-wrap" id="ribbonWrap">
+          <div class="ribbon-band left"></div>
+          <div class="ribbon-band right"></div>
+          
+          <!-- Botón / Sello de lacre en el listón -->
+          <button class="wax-seal pulse" id="open" type="button" aria-label="Desatar listón y abrir pergamino">
+            <span class="seal-inner">
+              <span class="seal-mono">S&amp;A</span>
+              <span class="seal-cta">ABRIR</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rod rod-bottom"><span class="knob left"></span><span class="knob right"></span></div>
+    </div>
+    <p class="cover-hint">♪ Toca el listón para desplegar el pergamino con música</p>
+  </div>
+</div>
+
+<!-- BOTÓN FLOTANTE DE MÚSICA -->
+<button class="mbtn on" id="mbtn" type="button" aria-label="Música">
+  <svg class="onn" viewBox="0 0 24 24"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.4l8-1.6v7.5a3.5 3.5 0 1 0 2 3.2V3.9z"/></svg>
+  <svg class="off" viewBox="0 0 24 24"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V7.4l8-1.6v7.5a3.5 3.5 0 1 0 2 3.2V3.9z" opacity=".5"/><path d="M3 3l18 18" stroke="#fff" stroke-width="2"/></svg>
+</button>
+
+<!-- ====== INVITACIÓN DESPLEGADA EN PERGAMINO ====== -->
+<main class="page">
+  <!-- Vara superior del pergamino abierto -->
+  <div class="open-rod top"><span class="knob left"></span><span class="knob right"></span></div>
+
+  <div class="parchment-sheet">
+    <!-- ENCABEZADO -->
+    <section class="sec hero-scroll">
+      <div class="ornament">❧ ✦ ☙</div>
+      <p class="kicker">CON LA BENDICIÓN DE DIOS Y NUESTROS PADRES</p>
+      <h1 class="main-names">Sofía<br><em>&amp;</em> Alejandro</h1>
+      <p class="intro-quote">“Dos almas, un mismo camino y una historia que apenas comienza.”</p>
+
+      <div class="arch-frame">
+        <img src="img/pareja1.jpg" alt="Sofía y Alejandro">
+      </div>
+
+      <div class="date-banner">
+        <span>SÁBADO</span>
+        <strong>14</strong>
+        <span>MARZO · 2027</span>
+      </div>
+    </section>
+
+    <!-- REPRODUCTOR DE MÚSICA -->
+    <section class="sec player-sec rv">
+      <div class="scroll-player">
+        <button class="heart" id="like" type="button" aria-label="Me gusta">♡</button>
+        <button class="sk" id="prev" type="button" aria-label="Reiniciar">⏮</button>
+        <button class="pp paused" id="pp" type="button" aria-label="Reproducir o pausar">
+          <span class="ic-play">▶</span><span class="ic-pause">❚❚</span>
+        </button>
+        <button class="sk" id="next" type="button" aria-label="Adelantar">⏭</button>
+        <div class="bar-wrap"><div class="bar" id="bar"><i id="prog"></i></div></div>
+        <span class="time" id="tcur">0:00</span>
+      </div>
+    </section>
+
+    <!-- PADRES -->
+    <section class="sec parents-sec rv">
+      <div class="ornament sm">✦</div>
+      <div class="parents-cols">
+        <div>
+          <span class="mini-label">PADRES DE LA NOVIA</span>
+          <p>Sr. Carlos Mendoza<br>Sra. Elena Ríos</p>
+        </div>
+        <div>
+          <span class="mini-label">PADRES DEL NOVIO</span>
+          <p>Sr. Javier Herrera<br>Sra. Lucía Morales</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDARIO Y CUENTA REGRESIVA -->
+    <section class="sec countdown-sec rv">
+      <h2 class="script-heading">Faltan</h2>
+      <div class="cal-box" id="cal"></div>
+
+      <div class="cd-grid" id="cd">
+        <div class="cd-card"><b id="cd-d">00</b><span>DÍAS</span></div>
+        <div class="cd-card"><b id="cd-h">00</b><span>HORAS</span></div>
+        <div class="cd-card"><b id="cd-m">00</b><span>MIN</span></div>
+        <div class="cd-card"><b id="cd-s">00</b><span>SEG</span></div>
+      </div>
+    </section>
+
+    <!-- CEREMONIA Y RECEPCIÓN -->
+    <section class="sec venues-sec">
+      <div class="venue-block rv">
+        <div class="seal-icon">⛪</div>
+        <h3 class="script-heading">Ceremonia Religiosa</h3>
+        <p class="venue-title">Templo de San Francisco</p>
+        <p class="venue-addr">Av. 14 Oriente 1009, Centro Histórico, Puebla</p>
+        <p class="venue-time">16:30 HRS</p>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-wax">VER UBICACIÓN</a>
+      </div>
+
+      <div class="divider-ornament rv">─── ❧ ───</div>
+
+      <div class="venue-block rv">
+        <div class="seal-icon">🥂</div>
+        <h3 class="script-heading">Recepción &amp; Banquete</h3>
+        <p class="venue-title">Ex Hacienda San José</p>
+        <p class="venue-addr">Camino Real a Cholula, San Andrés Cholula</p>
+        <p class="venue-time">19:00 HRS</p>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-wax">VER UBICACIÓN</a>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="sec gallery-sec rv">
+      <h3 class="script-heading">Nuestros Momentos</h3>
+      <div class="parchment-photos">
+        <figure class="polaroid-antique"><img src="img/pareja2.jpg" alt="Compromiso"></figure>
+        <figure class="polaroid-antique"><img src="img/pareja3.jpg" alt="Detalle"></figure>
+      </div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="sec itinerary-sec rv">
+      <h3 class="script-heading">Itinerario</h3>
+      <div class="itin-list">
+        <div class="itin-row"><span>16:30 HRS</span><b>Ceremonia Religiosa</b></div>
+        <div class="itin-row"><span>18:30 HRS</span><b>Cóctel de Bienvenida</b></div>
+        <div class="itin-row"><span>19:30 HRS</span><b>Banquete</b></div>
+        <div class="itin-row"><span>21:00 HRS</span><b>Primer Baile</b></div>
+        <div class="itin-row"><span>22:00 HRS</span><b>Apertura de Pista</b></div>
+      </div>
+    </section>
+
+    <!-- DETALLES ADICIONALES -->
+    <section class="sec details-sec rv">
+      <div class="detail-card">
+        <h4>CÓDIGO DE VESTIMENTA</h4>
+        <p><strong>Formal / Etiqueta</strong><br>Reservamos el color blanco y marfil para la novia.</p>
+      </div>
+      <div class="detail-card">
+        <h4>LLUVIA DE SOBRES</h4>
+        <p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, contaremos con buzón en la recepción.</p>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN -->
+    <section class="sec rsvp-sec rv">
+      <div class="ornament">❧ ✦ ☙</div>
+      <h3 class="script-heading">Confirma tu Asistencia</h3>
+      <p class="rsvp-note">Agradeceremos confirmar tu lugar antes del 15 de febrero de 2027.</p>
+      <a href="https://wa.me/520000000000?text=Hola,%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Sof%C3%ADa%20y%20Alejandro" target="_blank" rel="noopener" class="btn-wax big">CONFIRMAR POR WHATSAPP</a>
+    </section>
+
+    <footer class="scroll-footer">
+      <p class="script-heading">¡Te esperamos!</p>
+      <span>SOFÍA &amp; ALEJANDRO · 2027</span>
+    </footer>
+  </div>
+
+  <!-- Vara inferior del pergamino abierto -->
+  <div class="open-rod bottom"><span class="knob left"></span><span class="knob right"></span></div>
+</main>
+
+<div id="ytwrap" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:220px;height:220px"><div id="yt"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>
